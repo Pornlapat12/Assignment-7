@@ -6,14 +6,14 @@ import Item from './components/Item'
 
 function App() {
   const [students, setStudents] = useState([
-    { id: 1, name: "ก้อง", gender: "Male" },
-    { id: 2, name: "น้ำ", gender: "Female" },
-    { id: 3, name: "โจ้", gender: "Male" },
-    { id: 4, name: "พลอย", gender: "Female" }
+    { id: 1, name: "Flook", gender: "Male" },
+    { id: 2, name: "Best", gender: "Male" },
+    { id: 3, name: "Ton", gender: "Male" },
+    { id: 4, name: "Jane", gender: "Female" }
   ])
 
   const [theme, setTheme] = useState("light")
-  const [show, setShow] = useState(true) // 1. นำ State สำหรับปุ่มซ่อนกลับมา
+  const [show, setShow] = useState(true) 
 
   function deleteStudent(id) {
     setStudents(students.filter(item => item.id !== id))
@@ -27,10 +27,10 @@ function App() {
         
         <AddForm students={students} setStudents={setStudents} />
 
-        {/* 2. สร้างกรอบ (Frame) คลุมส่วนเนื้อหา */}
+        {/*  (Frame)  */}
         <div className="content-card">
             
-            {/* 3. ส่วนหัวของกรอบ: ข้อความซ้าย - ปุ่มซ่อนขวา */}
+            
             <div className="card-header">
                 <h3>จำนวนประชากร {students.length} คน</h3>
                 <button className="btn-toggle-show" onClick={() => setShow(!show)}>
@@ -38,7 +38,7 @@ function App() {
                 </button>
             </div>
 
-            {/* 4. แสดงรายชื่อ (ถ้า show เป็น true) */}
+            
             {show && (
                 <div className="student-list">
                     {students.map((item) => (
